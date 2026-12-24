@@ -334,7 +334,6 @@
           <div class="text-right min-w-[180px]">
             <div class="text-[11px] uppercase tracking-widest text-dim">Server load</div>
             <div class="font-display text-3xl font-bold mt-1 num text-cyan" x-text="serverLoad.toFixed(0) + '%'"></div>
-            <div class="text-xs text-dim num mt-1" x-text="(462).toLocaleString() + ' tests passing'"></div>
             <div class="text-xs text-dim num mt-1">22 endpoints · v0.1.0</div>
           </div>
         </div>
@@ -1472,6 +1471,7 @@ curl -sS -X POST "${base}/v1/options/price" \\
       new ApexCharts(el, this._baseChart({
         series, chart: { type: 'line', height: 360, background: 'transparent', toolbar: { show: false }, foreColor: '#8B95AD' },
         xaxis: { type: 'datetime', labels: { style: { colors: '#8B95AD', fontFamily: 'JetBrains Mono' } } },
+        yaxis: { labels: { formatter: v => this.fmt(v, 0), style: { colors: '#8B95AD', fontFamily: 'JetBrains Mono' } } },
         colors: ['#FFFFFF', '#00D9FF', '#00D98F', '#B794F4', '#FFB547'],
         stroke: { width: [1.8, 2.2, 2.2, 2.2, 2.2], dashArray: [5, 0, 0, 0, 0] },
       })).render();
