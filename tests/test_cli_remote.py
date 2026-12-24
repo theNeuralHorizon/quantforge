@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import socket
 import subprocess
 import sys
@@ -68,6 +69,15 @@ class TestCLILocalCommands:
         rc, out, err = _run_cli(["price", "--S", "100", "--K", "100", "--T", "1.0", "--sigma", "0.2"])
         assert rc == 0, err
         assert "Black-Scholes" in out or "black_scholes" in out.lower()
+
+    @pytest.mark.parametrize("kind, positive", [("call", False), ("put", True)])
+    def test_early_exercise_premium(self, kind, positive):
+        """Worth nothing for a call without dividends, never negative for either."""
+        rc, out, err = _run_cli(["price", "--type", kind, "--S", "100", "--K", "110",
+                                 "--T", "1.0", "--sigma", "0.2"])
+        assert rc == 0, err
+        premium = float(re.search(r"premium ([+-][\d.]+)", out).group(1))
+        assert premium > 0.01 if positive else premium == 0
 
     def test_iv(self):
         rc, out, err = _run_cli(["iv", "--price", "10.45", "--S", "100", "--K", "100",
