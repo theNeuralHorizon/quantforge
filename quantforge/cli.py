@@ -101,7 +101,7 @@ def cmd_price(args) -> int:
     greeks = all_greeks(args.S, args.K, args.T, args.r, args.sigma, args.type)
     print(f"Black-Scholes : {bs:.6f}")
     print(f"CRR ({args.steps:,} steps): {crr:.6f}")
-    print(f"American      : {crr_am:.6f}  (premium {crr_am - bs:+.6f})")
+    print(f"American      : {crr_am:.6f}  (early-exercise premium {crr_am - crr:+.6f})")
     print(f"Monte Carlo   : {mc_p:.6f}  (±{mc_se:.6f}, n={args.n_paths:,})")
     print("\nGreeks:")
     for k, v in greeks.items():

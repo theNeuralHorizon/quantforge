@@ -12,13 +12,33 @@
 [![gitleaks](https://github.com/theNeuralHorizon/quantforge/actions/workflows/gitleaks.yml/badge.svg)](https://github.com/theNeuralHorizon/quantforge/actions/workflows/gitleaks.yml)
 [![uptime](https://img.shields.io/badge/uptime-monitored-brightgreen?logo=uptimerobot&logoColor=white)](https://stats.uptimerobot.com/6glZXHXYmV)
 
-![tests](https://img.shields.io/badge/tests-491%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-493%20passing-brightgreen)
 ![python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.14-blue)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![docker](https://img.shields.io/badge/docker-ready-2496ed?logo=docker&logoColor=white)
 ![k8s](https://img.shields.io/badge/kubernetes-ready-326ce5?logo=kubernetes&logoColor=white)
 
 </div>
+
+---
+
+## Try it in one minute
+
+You hold a stock at $100 and want the right to sell it for $110 at any time in the next year. What is that right worth, and what is the "any time" part worth?
+
+```bash
+pip install -r requirements.txt
+python -m quantforge price --type put --S 100 --K 110 --T 1 --sigma 0.2
+```
+
+```text
+Black-Scholes : 11.345631
+CRR (500 steps): 11.347893
+American      : 12.329616  (early-exercise premium +0.981723)
+Monte Carlo   : 11.348628  (±0.055229, n=50,000)
+```
+
+Three independent methods agree on about $11.35 if you can only sell on the last day. Being able to sell earlier adds about $0.98. This assumes 20% volatility, a 4% interest rate and no dividends. It runs offline and is for research, not trading advice.
 
 ---
 
@@ -310,8 +330,8 @@ graph LR
     Push[git push main]:::trigger
 
     subgraph Validate[parallel validate]
-        T11[test 3.11<br/>491 pytest]:::ci
-        T12[test 3.12<br/>491 pytest]:::ci
+        T11[test 3.11<br/>493 pytest]:::ci
+        T12[test 3.12<br/>493 pytest]:::ci
         Lint[ruff lint]:::ci
         Sec[bandit + safety]:::ci
         CQ[CodeQL<br/>py + js]:::ci
@@ -418,7 +438,7 @@ python -m uvicorn quantforge.api.app:app      # → http://localhost:8000
 #  /metrics    Prometheus
 
 # tests
-pytest tests/ -q          # 491 passed in ~30s
+pytest tests/ -q          # 493 passed in ~30s
 ruff check quantforge tests
 bandit -r quantforge/ -ll
 ```
@@ -507,7 +527,7 @@ Local API auto-generates a dev key on startup and prints it once to stderr. Ever
 
 ## Test coverage
 
-`pytest tests/ -q` — **491 passed in ~30 s** on Python 3.14, ~25 s on 3.12 in CI.
+`pytest tests/ -q` — **493 passed in ~30 s** on Python 3.14, ~25 s on 3.12 in CI.
 
 | Suite | Tests | Covers |
 |---|---:|---|
