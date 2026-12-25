@@ -9,8 +9,8 @@
   <!-- Deployment override: when the static UI is served by Vercel and the
        API lives on Render (or any other host), set this to the bare host
        (no scheme, no path) of the API — e.g. `quantforge-api.onrender.com`.
-       Leave empty for same-origin deploys (local dev or Docker). The UI
-       falls back to `location.host` when empty. -->
+       The API server blanks this when it serves the page itself (local dev
+       or Docker), and the UI then falls back to `location.host`. -->
   <meta name="qf-api-host" content="quantforge-api.onrender.com" />
 
   <!-- Privacy-first analytics via GoatCounter (no cookies, no PII, GDPR
