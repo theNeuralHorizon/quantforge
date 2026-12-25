@@ -75,6 +75,14 @@ The live demo is in **demo mode** — `QUANTFORGE_ALLOW_UNAUTH=true` — so you 
 
 ---
 
+## What it looks like
+
+![Options Lab pricing a one-year call with three methods, with its Greeks below](docs/images/options-lab.png)
+
+The Options Lab, running locally from this repo. Start it with `python -m uvicorn quantforge.api.app:app` and open `http://localhost:8000/ui/`.
+
+---
+
 ## System architecture
 
 The production topology splits responsibilities across two free-tier hosts. The browser only ever talks to Vercel; Vercel proxies HTTP API paths to Render, while WebSocket connections bypass the proxy and hit Render directly (Vercel rewrites don't carry WS upgrades). Auth, audit, rate-limiting, and the job queue all live on the API side.

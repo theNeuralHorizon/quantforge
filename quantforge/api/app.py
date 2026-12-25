@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import re
 import time
 
 from fastapi import Depends, FastAPI, Request
@@ -151,6 +152,19 @@ def create_app() -> FastAPI:
     web_dir = os.path.join(os.path.dirname(__file__), "..", "..", "web")
     web_dir = os.path.abspath(web_dir)
     if os.path.isdir(web_dir):
+        # The page names the public API host for the Vercel deploy. Served from
+        # here, it must use this server, or the browser would send its live
+        # feeds and API key to the public one.
+        @app.api_route("/ui/", methods=["GET", "HEAD"], include_in_schema=False)
+        @app.api_route("/ui/index.html", methods=["GET", "HEAD"], include_in_schema=False)
+        def _ui():
+            with open(os.path.join(web_dir, "index.html"), encoding="utf8") as f:
+                page = f.read()
+            return HTMLResponse(
+                re.sub(r'(<meta name="qf-api-host" content=")[^"]*', r"\1", page),
+                headers={"Cache-Control": "no-cache"},
+            )
+
         app.mount("/ui", StaticFiles(directory=web_dir, html=True), name="ui")
 
     # For dev convenience, print the auto-generated key once on startup
